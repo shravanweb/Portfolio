@@ -1,6 +1,21 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { Box, Typography } from '@mui/material';
 import { useThemeToggle } from '../app/ThemeToggleProvider';
+
+const MIN_WORD_COUNT = 300;
+const ALLOWED_PATHS = ['/'];
+
+const countPageWords = () => {
+    const main =
+        document.querySelector('main') ||
+        document.querySelector('[role="main"]') ||
+        document.getElementById('root') ||
+        document.body;
+
+    const textContent = main?.innerText || '';
+    return textContent.split(/\s+/).filter((word) => word.length > 0).length;
+};
 
 /**
  * AdSense Component — Professional, theme-aware ad unit.
@@ -12,6 +27,7 @@ import { useThemeToggle } from '../app/ThemeToggleProvider';
  *  style               — extra sx styles for outer wrapper
  *  label               — label above the ad (default: 'Advertisement')
  *  showLabel           — show/hide the label (default: true)
+ *  requireMinContent   — only show ads when page has enough content (default: true)
  */
 const AdSense = ({
     adSlot,
@@ -20,19 +36,50 @@ const AdSense = ({
     style = {},
     label = 'Advertisement',
     showLabel = true,
+    requireMinContent = true,
 }) => {
     const adRef = useRef(null);
     const pushedRef = useRef(false);
     const [scriptLoaded, setScriptLoaded] = useState(false);
     const [adStatus, setAdStatus] = useState('loading');
+    const [hasMinContent, setHasMinContent] = useState(!requireMinContent);
     const { darkMode } = useThemeToggle();
+    const { pathname } = useLocation();
 
     const clientId = process.env.REACT_APP_ADSENSE_CLIENT_ID || 'ca-pub-6696519751206944';
     const isDev = process.env.NODE_ENV === 'development';
+    const isAllowedRoute = ALLOWED_PATHS.includes(pathname);
+    const isEligible = isAllowedRoute && hasMinContent && Boolean(adSlot);
 
-    // Load AdSense script once
     useEffect(() => {
-        if (window.adsbygoogle) { setScriptLoaded(true); return; }
+        if (!requireMinContent) {
+            setHasMinContent(true);
+            return;
+        }
+
+        const checkContentLength = () => {
+            const wordCount = countPageWords();
+            const hasEnoughContent = wordCount >= MIN_WORD_COUNT;
+            setHasMinContent(hasEnoughContent);
+
+            if (isDev && !hasEnoughContent) {
+                console.warn(
+                    `AdSense skipped: page has ${wordCount} words (minimum ${MIN_WORD_COUNT} required).`
+                );
+            }
+        };
+
+        checkContentLength();
+        const timer = setTimeout(checkContentLength, 800);
+        return () => clearTimeout(timer);
+    }, [requireMinContent, pathname, isDev]);
+
+    useEffect(() => {
+        if (!isEligible) return;
+        if (window.adsbygoogle) {
+            setScriptLoaded(true);
+            return;
+        }
 
         let script = document.querySelector('script[src*="adsbygoogle.js"]');
         if (!script) {
@@ -48,32 +95,35 @@ const AdSense = ({
         script.addEventListener('load', onLoad);
 
         const poll = setInterval(() => {
-            if (window.adsbygoogle) { setScriptLoaded(true); clearInterval(poll); }
+            if (window.adsbygoogle) {
+                setScriptLoaded(true);
+                clearInterval(poll);
+            }
         }, 500);
 
         return () => {
             script.removeEventListener('load', onLoad);
             clearInterval(poll);
         };
-    }, [clientId]);
+    }, [clientId, isEligible]);
 
-    // Watch ad status attribute
     useEffect(() => {
-        if (!adRef.current) return;
+        if (!isEligible || !adRef.current) return;
+
         const obs = new MutationObserver(() => {
-            const s = adRef.current?.getAttribute('data-adsbygoogle-status');
-            if (s) setAdStatus(s);
+            const status = adRef.current?.getAttribute('data-adsbygoogle-status');
+            if (status) setAdStatus(status);
         });
         obs.observe(adRef.current, {
             attributes: true,
             attributeFilter: ['data-adsbygoogle-status'],
         });
         return () => obs.disconnect();
-    }, []);
+    }, [isEligible]);
 
-    // Push ad unit
     useEffect(() => {
-        if (!scriptLoaded || pushedRef.current || !adRef.current) return;
+        if (!isEligible || !scriptLoaded || pushedRef.current || !adRef.current) return;
+
         const timer = setTimeout(() => {
             if (pushedRef.current) return;
             try {
@@ -88,12 +138,14 @@ const AdSense = ({
                 setAdStatus('error');
             }
         }, 800);
-        return () => clearTimeout(timer);
-    }, [scriptLoaded]);
 
-    const showDevPlaceholder = isDev && (
-        adStatus === 'loading' || adStatus === 'unfilled' || adStatus === 'error'
-    );
+        return () => clearTimeout(timer);
+    }, [isEligible, scriptLoaded]);
+
+    if (!isEligible) return null;
+
+    const showDevPlaceholder =
+        isDev && (adStatus === 'loading' || adStatus === 'unfilled' || adStatus === 'error');
 
     return (
         <Box
@@ -107,7 +159,6 @@ const AdSense = ({
                 ...style,
             }}
         >
-            {/* "Advertisement" label */}
             {showLabel && (
                 <Typography
                     component="span"
@@ -126,7 +177,6 @@ const AdSense = ({
                 </Typography>
             )}
 
-            {/* Ad container */}
             <Box
                 sx={{
                     width: '100%',
@@ -147,12 +197,11 @@ const AdSense = ({
                     className="adsbygoogle"
                     style={{ display: 'block', width: '100%', minHeight: '90px' }}
                     data-ad-client={clientId}
-                    data-ad-slot={adSlot || ''}
+                    data-ad-slot={adSlot}
                     data-ad-format={adFormat}
                     data-full-width-responsive={fullWidthResponsive ? 'true' : 'false'}
                 />
 
-                {/* Dev overlay */}
                 {showDevPlaceholder && (
                     <Box
                         sx={{
@@ -177,7 +226,7 @@ const AdSense = ({
                                 letterSpacing: '1px',
                             }}
                         >
-                            AD UNIT {adSlot ? `· ${adSlot}` : '· Auto'}
+                            AD UNIT · {adSlot}
                         </Typography>
                         <Typography sx={{ fontSize: '0.65rem', color: 'var(--text-subtle)', opacity: 0.6 }}>
                             {adStatus === 'loading' && 'Loading…'}

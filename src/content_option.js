@@ -1,4 +1,5 @@
 const logotext = "SHRAVAN";
+const siteUrl = "https://portfolio-a3t6-three.vercel.app";
 const meta = {
     title: "Rasamalla Shravan",
     description: "I’m Rasamalla Shravan, a Frontend Developer and UI Designer, currently working in India.",
@@ -123,6 +124,7 @@ const socialprofils = {
 };
 export {
     meta,
+    siteUrl,
     dataabout,
     dataportfolio,
     worktimeline,

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Box, Container, Typography } from '@mui/material';
 import { useThemeToggle } from '../app/ThemeToggleProvider';
+import { siteUrl } from '../content_option';
 
 const Disclaimer = () => {
     const { darkMode } = useThemeToggle();
@@ -42,7 +43,7 @@ const Disclaimer = () => {
                         1. General Information
                     </Typography>
                     <Typography variant="body1" sx={{ mb: 3, color: 'var(--text-color)', lineHeight: 1.9 }}>
-                        The information contained on this website (shravan-portfolio-5qhd.onrender.com) is for general information purposes only. While we endeavor to keep the information up to date and correct, we make no representations or warranties of any kind, express or implied, about the completeness, accuracy, reliability, suitability, or availability with respect to the website or the information, products, services, or related graphics contained on the website for any purpose.
+                        The information contained on this website ({siteUrl}) is for general information purposes only. While we endeavor to keep the information up to date and correct, we make no representations or warranties of any kind, express or implied, about the completeness, accuracy, reliability, suitability, or availability with respect to the website or the information, products, services, or related graphics contained on the website for any purpose.
                     </Typography>
                 </Box>
 

@@ -21,7 +21,9 @@ const Footer = () => {
         { name: "About Us", url: "/about" },
         { name: "Contact Us", url: "/contact" },
         { name: "Privacy Policy", url: "/privacy" },
-        { name: "Terms & Conditions", url: "/terms" }
+        { name: "Terms & Conditions", url: "/terms" },
+        { name: "Disclaimer", url: "/disclaimer" },
+        { name: "Cookie Policy", url: "/cookie-policy" },
     ];
 
     return (

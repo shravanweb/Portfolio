@@ -1,7 +1,6 @@
 import React, { useRef, useEffect } from 'react';
 import { ThemeToggleProvider } from './ThemeToggleProvider';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
-import { Container } from '@mui/material';
 import Navbar from '../header/navbar';
 import Aboutus from '../pages/aboutus';
 import ServicesSection from '../pages/services';
@@ -17,17 +16,6 @@ import ContactPage from '../pages/ContactPage';
 import AboutPage from '../pages/AboutPage';
 import Disclaimer from '../pages/Disclaimer';
 import CookiePolicy from '../pages/CookiePolicy';
-import AdSense from '../components/AdSense';
-
-/* ----------------------------------------------------------------
-   Reusable AdSense divider — renders a centered ad between sections
-   ---------------------------------------------------------------- */
-const SectionAd = ({ slot }) => (
-    <Container maxWidth="lg" sx={{ py: 1 }}>
-        <AdSense adSlot={slot} adFormat="horizontal" />
-    </Container>
-);
-
 const HomePage = ({ scrollToSection, homeRef, aboutRef, skillsRef, servicesRef, projectsRef, contactRef, scrollToSectionOnMount }) => {
   useEffect(() => {
     if (scrollToSectionOnMount) {
@@ -68,22 +56,13 @@ const HomePage = ({ scrollToSection, homeRef, aboutRef, skillsRef, servicesRef, 
         <Aboutus />
       </div>
 
-      {/* Ad between About and Skills */}
-      <SectionAd slot="1234567890" />
-
       <div ref={skillsRef}>
         <SkillsSection />
       </div>
 
-      {/* Ad between Skills and Services */}
-      <SectionAd slot="1234567891" />
-
       <div ref={servicesRef}>
         <ServicesSection />
       </div>
-
-      {/* Ad between Services and Projects */}
-      <SectionAd slot="1234567892" />
 
       <div ref={projectsRef}>
         <Projects />

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Box, Container, Typography } from '@mui/material';
 import { useThemeToggle } from '../app/ThemeToggleProvider';
+import { siteUrl } from '../content_option';
 
 const PrivacyPolicy = () => {
     const { darkMode } = useThemeToggle();
@@ -38,7 +39,7 @@ const PrivacyPolicy = () => {
                 </Typography>
 
                 <Typography variant="body1" sx={{ mb: 4, color: 'var(--text-color)', lineHeight: 1.9 }}>
-                    At Rasamalla Shravan's Portfolio Website, we respect your privacy and are committed to protecting your personal data. This privacy policy explains how we collect, use, and safeguard your information when you visit our website (shravan-portfolio-5qhd.onrender.com).
+                    At Rasamalla Shravan's Portfolio Website, we respect your privacy and are committed to protecting your personal data. This privacy policy explains how we collect, use, and safeguard your information when you visit our website ({siteUrl}).
                 </Typography>
 
                 <Box sx={{ mb: 4 }}>

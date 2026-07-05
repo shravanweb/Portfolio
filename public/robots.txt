@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://portfolio-five-lac-35.vercel.app/sitemap.xml
+Sitemap: https://portfolio-a3t6-three.vercel.app/sitemap.xml

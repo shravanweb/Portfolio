@@ -1,6 +1,7 @@
 import React from 'react';
 import { Box, Container, Typography } from '@mui/material';
 import { useThemeToggle } from '../app/ThemeToggleProvider';
+import { siteUrl } from '../content_option';
 
 const CookiePolicy = () => {
     const { darkMode } = useThemeToggle();
@@ -38,7 +39,7 @@ const CookiePolicy = () => {
                 </Typography>
 
                 <Typography variant="body1" sx={{ mb: 4, color: 'var(--text-color)', lineHeight: 1.9 }}>
-                    This Cookie Policy explains how Rasamalla Shravan ("we", "us", or "our") uses cookies and similar tracking technologies on our website (shravan-portfolio-5qhd.onrender.com). By using our website, you consent to the use of cookies in accordance with this policy.
+                    This Cookie Policy explains how Rasamalla Shravan ("we", "us", or "our") uses cookies and similar tracking technologies on our website ({siteUrl}). By using our website, you consent to the use of cookies in accordance with this policy.
                 </Typography>
 
                 <Box sx={{ mb: 4 }}>

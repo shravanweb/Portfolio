@@ -1,6 +1,7 @@
 import React from 'react';
 import { Box, Container, Typography } from '@mui/material';
 import { useThemeToggle } from '../app/ThemeToggleProvider';
+import { siteUrl } from '../content_option';
 
 const TermsAndConditions = () => {
     const { darkMode } = useThemeToggle();
@@ -42,7 +43,7 @@ const TermsAndConditions = () => {
                         1. Acceptance of Terms
                     </Typography>
                     <Typography variant="body1" sx={{ mb: 3, color: 'var(--text-color)', lineHeight: 1.9 }}>
-                        By accessing and using this website (shravan-portfolio-5qhd.onrender.com), you accept and agree to be bound by the terms and provision of this agreement. If you do not agree to abide by the above, please do not use this service.
+                        By accessing and using this website ({siteUrl}), you accept and agree to be bound by the terms and provision of this agreement. If you do not agree to abide by the above, please do not use this service.
                     </Typography>
                 </Box>
 
