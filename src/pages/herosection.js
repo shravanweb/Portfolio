@@ -183,6 +183,7 @@ const Herosection = () => {
                                 variant="outlined"
                                 href={RESUME_PDF}
                                 download="Shravan Rasamalla - UI UX Frontend Developer.pdf"
+                                data-snap="false"
                                 startIcon={<DownloadIcon />}
                                 sx={{
                                     padding: '18px 48px',

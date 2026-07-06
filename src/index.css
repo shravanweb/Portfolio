@@ -290,6 +290,38 @@ body {
 }
 
 /* ============================================================
+   STATIC FALLBACK (crawler-visible until React renders)
+   ============================================================ */
+.static-fallback {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 3rem;
+    line-height: 1.75;
+    color: #0f172a;
+    font-family: Inter, system-ui, sans-serif;
+}
+
+.static-fallback h1 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.static-fallback h2 {
+    font-size: 1.35rem;
+    margin: 1.5rem 0 0.75rem;
+}
+
+.static-fallback p,
+.static-fallback li {
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.static-fallback ul {
+    padding-left: 1.25rem;
+}
+
+/* ============================================================
    ADSENSE
    ============================================================ */
 .ad-unit {

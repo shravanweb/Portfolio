@@ -1,4 +1,5 @@
 import React, { useRef, useEffect } from 'react';
+import { HelmetProvider } from 'react-helmet-async';
 import { ThemeToggleProvider } from './ThemeToggleProvider';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from '../header/navbar';
@@ -16,6 +17,9 @@ import ContactPage from '../pages/ContactPage';
 import AboutPage from '../pages/AboutPage';
 import Disclaimer from '../pages/Disclaimer';
 import CookiePolicy from '../pages/CookiePolicy';
+import AdSense from '../components/AdSense';
+import PageMeta from '../components/PageMeta';
+import useAdSenseRouteGuard from '../hooks/useAdSenseRouteGuard';
 const HomePage = ({ scrollToSection, homeRef, aboutRef, skillsRef, servicesRef, projectsRef, contactRef, scrollToSectionOnMount }) => {
   useEffect(() => {
     if (scrollToSectionOnMount) {
@@ -47,7 +51,7 @@ const HomePage = ({ scrollToSection, homeRef, aboutRef, skillsRef, servicesRef, 
   }, [scrollToSectionOnMount, homeRef, aboutRef, skillsRef, servicesRef, projectsRef, contactRef]);
 
   return (
-    <>
+    <main id="main-content">
       <div ref={homeRef}>
         <Herosection />
       </div>
@@ -64,6 +68,8 @@ const HomePage = ({ scrollToSection, homeRef, aboutRef, skillsRef, servicesRef, 
         <ServicesSection />
       </div>
 
+      <AdSense requireMinContent />
+
       <div ref={projectsRef}>
         <Projects />
       </div>
@@ -71,7 +77,7 @@ const HomePage = ({ scrollToSection, homeRef, aboutRef, skillsRef, servicesRef, 
       <div ref={contactRef}>
         <Contact />
       </div>
-    </>
+    </main>
   );
 };
 
@@ -127,6 +133,8 @@ const MainContent = ({ scrollToSection, homeRef, aboutRef, skillsRef, servicesRe
 };
 
 const AppContent = () => {
+  useAdSenseRouteGuard();
+
   // Create references for each section
   const homeRef = useRef(null);
   const aboutRef = useRef(null);
@@ -163,6 +171,7 @@ const AppContent = () => {
 
   return (
     <>
+      <PageMeta />
       <Navbar scrollToSection={scrollToSection} />
       <MainContent 
         scrollToSection={scrollToSection}
@@ -180,12 +189,14 @@ const AppContent = () => {
 
 const App = () => {
   return (
-    <ThemeToggleProvider>
-      <CustomCursor/>
-      <Router>
-        <AppContent />
-      </Router>
-    </ThemeToggleProvider>
+    <HelmetProvider>
+      <ThemeToggleProvider>
+        <CustomCursor/>
+        <Router>
+          <AppContent />
+        </Router>
+      </ThemeToggleProvider>
+    </HelmetProvider>
   );
 };
 

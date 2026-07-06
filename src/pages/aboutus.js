@@ -174,6 +174,7 @@ const Aboutus = () => {
                                     component="a"
                                     href={RESUME_PDF}
                                     download="Shravan Rasamalla - UI UX Frontend Developer.pdf"
+                                    data-snap="false"
                                     variant="contained"
                                     startIcon={<HiOutlineDownload />}
                                     sx={{

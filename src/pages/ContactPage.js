@@ -39,6 +39,8 @@ const ContactPage = () => {
 
     return (
         <Box
+            component="main"
+            id="main-content"
             sx={{
                 paddingTop: { xs: '120px', md: '180px' },
                 backgroundColor: 'transparent',
