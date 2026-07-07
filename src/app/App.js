@@ -2,6 +2,7 @@ import React, { useRef, useEffect } from 'react';
 import { HelmetProvider } from 'react-helmet-async';
 import { ThemeToggleProvider } from './ThemeToggleProvider';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { Analytics } from '@vercel/analytics/react';
 import Navbar from '../header/navbar';
 import Aboutus from '../pages/aboutus';
 import ServicesSection from '../pages/services';
@@ -195,6 +196,7 @@ const App = () => {
         <Router>
           <AppContent />
         </Router>
+        <Analytics />
       </ThemeToggleProvider>
     </HelmetProvider>
   );
