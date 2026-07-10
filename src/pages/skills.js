@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Box, Typography, Container, Grid, Tooltip } from '@mui/material';
+import { Box, Typography, Container, Tooltip } from '@mui/material';
 import { motion, AnimatePresence } from 'framer-motion';
 
 /* ── Data ───────────────────────────────────────────────── */
@@ -283,13 +283,22 @@ const SkillsSection = () => {
                         exit={{ opacity: 0, y: -8 }}
                         transition={{ duration: 0.3 }}
                     >
-                        <Grid container spacing={2.5}>
+                        <Box
+                            sx={{
+                                display: 'grid',
+                                gridTemplateColumns: {
+                                    xs: 'repeat(2, 1fr)',
+                                    sm: 'repeat(3, 1fr)',
+                                    md: 'repeat(4, 1fr)',
+                                    lg: 'repeat(6, 1fr)',
+                                },
+                                gap: 2.5,
+                            }}
+                        >
                             {cat.skills.map((skill, i) => (
-                                <Grid item xs={6} sm={4} md={3} lg={2} key={skill.name}>
-                                    <SkillCard skill={skill} color={cat.color} i={i} />
-                                </Grid>
+                                <SkillCard key={skill.name} skill={skill} color={cat.color} i={i} />
                             ))}
-                        </Grid>
+                        </Box>
                     </motion.div>
                 </AnimatePresence>
 

@@ -108,7 +108,7 @@ const Navbar = ({ scrollToSection }) => {
                                         color: 'var(--text-muted)',
                                         fontWeight: 600,
                                         textTransform: 'none',
-                                        fontSize: '0.9rem',
+                                        fontSize: '0.88rem',
                                         px: 1.75,
                                         py: 0.875,
                                         borderRadius: '10px',
@@ -123,12 +123,38 @@ const Navbar = ({ scrollToSection }) => {
                                 </Button>
                             ))}
 
+                            {/* Hire Me CTA */}
+                            <Button
+                                href="/contact"
+                                variant="contained"
+                                sx={{
+                                    ml: 1,
+                                    px: 2.5,
+                                    py: 0.875,
+                                    borderRadius: '10px',
+                                    background: 'var(--gradient-brand)',
+                                    color: '#fff',
+                                    fontWeight: 700,
+                                    fontSize: '0.85rem',
+                                    textTransform: 'none',
+                                    boxShadow: 'none',
+                                    transition: 'var(--transition-base)',
+                                    '&:hover': {
+                                        transform: 'translateY(-2px)',
+                                        boxShadow: 'var(--shadow-colored)',
+                                        filter: 'brightness(1.07)',
+                                    },
+                                }}
+                            >
+                                Hire Me
+                            </Button>
+
                             {/* Theme Toggle */}
                             <IconButton
                                 onClick={toggleTheme}
                                 aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
                                 sx={{
-                                    ml: 1.5,
+                                    ml: 1,
                                     color: 'var(--text-color-2)',
                                     border: '1.5px solid var(--border-color)',
                                     borderRadius: '10px',

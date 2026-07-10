@@ -80,6 +80,16 @@
     --gradient-brand: linear-gradient(135deg, var(--blue) 0%, var(--violet) 100%);
     --gradient-subtle: linear-gradient(135deg, #eff6ff 0%, #f5f3ff 100%);
     --gradient-page: linear-gradient(180deg, #ffffff 0%, #f8faff 100%);
+
+    /* ── Missing aliases used by components ── */
+    --bg-secondary:  var(--bg-surface);
+    --bg-tertiary:   var(--bg-muted);
+    --radius-xl:     var(--r-xl);
+    --radius-md:     var(--r-md);
+    --shadow-colored: 0 8px 28px rgba(37, 99, 235, 0.25);
+    --shadow-lg:      0 12px 36px rgba(15,23,42,0.10), 0 4px 12px rgba(15,23,42,0.06);
+    --shadow-xl:      0 24px 56px rgba(15,23,42,0.12), 0 8px 20px rgba(15,23,42,0.06);
+    --border-subtle:  rgba(15, 23, 42, 0.07);
 }
 
 /* ============================================================
@@ -129,6 +139,12 @@
 
     --gradient-subtle: linear-gradient(135deg, #0d1829 0%, #12172a 100%);
     --gradient-page: linear-gradient(180deg, #08101f 0%, #0d1829 100%);
+
+    /* ── Missing aliases — dark overrides ── */
+    --bg-secondary:  var(--bg-surface);
+    --bg-tertiary:   var(--bg-muted);
+    --shadow-colored: 0 8px 28px rgba(96, 165, 250, 0.3);
+    --shadow-xl:      0 24px 56px rgba(0,0,0,0.65);
 }
 
 /* ============================================================
@@ -174,7 +190,23 @@ body {
     margin-bottom: 20px;
 }
 
-[data-theme="dark"] .section-label {
+/* Alias used by Services + Projects sections */
+.section-badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--blue);
+    padding: 6px 16px;
+    background: rgba(37, 99, 235, 0.07);
+    border: 1px solid rgba(37, 99, 235, 0.14);
+    border-radius: 100px;
+    margin-bottom: 20px;
+}
+
+[data-theme="dark"] .section-label,
+[data-theme="dark"] .section-badge {
     color: var(--blue-light);
     background: rgba(96,165,250,0.1);
     border-color: rgba(96,165,250,0.18);

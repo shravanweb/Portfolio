@@ -7,7 +7,7 @@ const ThemeToggleContext = createContext();
 export const useThemeToggle = () => useContext(ThemeToggleContext);
 
 export const ThemeToggleProvider = ({ children }) => {
-    const [darkMode, setDarkMode] = useState(false); // ← Light mode by default
+    const [darkMode, setDarkMode] = useState(true); // ← Dark mode by default
 
     // Sync CSS variable theme with data-theme attribute
     useEffect(() => {

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import {
-    Box, Grid, Typography, Container, Stack, Button, IconButton
+    Box, Typography, Container, Stack, Button, IconButton
 } from '@mui/material';
 import { motion, AnimatePresence } from 'framer-motion';
 import { HiOutlineArrowNarrowRight, HiOutlineExternalLink } from 'react-icons/hi';
@@ -9,6 +9,16 @@ import { useThemeToggle } from '../app/ThemeToggleProvider';
 const ALL = 'All';
 
 const projects = [
+    {
+        title: 'D3E WebBuilder',
+        description: 'AI-powered website builder that generates layouts, writes copy, creates visuals and publishes professional sites in minutes — no templates or drag-and-drop required.',
+        image: 'https://images.unsplash.com/photo-1547658719-da2b51169166?w=900&auto=format',
+        link: 'https://webbuilder.d3e.studio',
+        tech: ['AI', 'React', 'Node.js', 'GPT-4'],
+        category: 'AI Tool',
+        accent: '#f59e0b',
+        year: '2025',
+    },
     {
         title: 'Job Fair Portal',
         description: 'Real-time candidate-employer matching platform for virtual and physical career events with interview scheduling.',
@@ -373,13 +383,17 @@ const Projects = () => {
 
                 {/* Cards grid */}
                 <AnimatePresence mode="popLayout">
-                    <Grid container spacing={3.5}>
+                    <Box
+                        sx={{
+                            display: 'grid',
+                            gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', lg: 'repeat(3, 1fr)' },
+                            gap: 3.5,
+                        }}
+                    >
                         {filtered.map((project, index) => (
-                            <Grid item xs={12} sm={6} lg={4} key={project.title}>
-                                <ProjectCard project={project} index={index} />
-                            </Grid>
+                            <ProjectCard key={project.title} project={project} index={index} />
                         ))}
-                    </Grid>
+                    </Box>
                 </AnimatePresence>
 
                 {/* Footer CTA */}
