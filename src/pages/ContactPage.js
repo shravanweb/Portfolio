@@ -3,7 +3,6 @@ import Footer from './footer';
 import { motion } from 'framer-motion';
 import { HiOutlineMail, HiOutlinePhone, HiOutlineLocationMarker, HiOutlineGlobeAlt } from 'react-icons/hi';
 import { FaLinkedin, FaGithub, FaBehance } from 'react-icons/fa';
-import { useThemeToggle } from '../app/ThemeToggleProvider';
 
 const contactInfo = [
     {
@@ -39,7 +38,6 @@ const socialLinks = [
 ];
 
 const ContactPage = () => {
-    const { darkMode } = useThemeToggle();
 
     return (
         <Box
